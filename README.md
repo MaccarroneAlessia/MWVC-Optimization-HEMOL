@@ -39,12 +39,7 @@ MWVC-Optimization-HEMOL/
 ├── doc/
 │   └── report.ipynb                 # Notebook Jupyter interattivo per la riproduzione di tabelle e grafici
 │
-├── progetto/
-│   ├── RelazioneHeuristic_ACO_MWVC_FINALE.pdf  # Documento PDF finale della relazione di progetto
-│   ├── figure/                      # Figure ed asset grafici
-│   ├── slide/                       # Materiale di presentazione
-│   └── results/                     # Backup ed esportazioni dei risultati
-├── wvcp-instances/                  # Istanze di benchmark (.txt) per le tre classi SPI, MPI, LPI
+├── wvcp-instances/                  # Istanze di benchmark (.txt) per SPI, MPI, LPI: non incluse nel repository
 └── results/                         # Output sperimentali
     ├── csv/                         # Risultati in formato CSV (incluso exact_bounds.csv)
     └── plots/                       # Figure in formato vettoriale e PNG
@@ -54,11 +49,11 @@ MWVC-Optimization-HEMOL/
 
 ## ⚙️ Modulo `src/compute_exact_bounds.py`
 
-Il file [`src/compute_exact_bounds.py`](file:///c:/Users/macca/Desktop/università/magistrale/MWVC-Optimization-HEMOL/src/compute_exact_bounds.py) è lo script dedicato alla risoluzione esatta ed al calcolo dei bound teorici di riferimento su tutte le 90 istanze del benchmark:
+Il file [`src/compute_exact_bounds.py`](src/compute_exact_bounds.py) è lo script dedicato alla risoluzione esatta ed al calcolo dei bound teorici di riferimento sulle 71 istanze del benchmark:
 
-- **Istanze SPI ($n \le 25$)**: Calcola la soluzione ottima globale esatta $\text{OPT}_{\text{ILP}}$ tramite **Programmazione Lineare Intera (ILP)** risolta con solutore CBC/HiGHS (`scipy.optimize.milp`).
-- **Istanze MPI ed LPI ($n \ge 100$)**: Calcola il **Rilassamento Lineare continuo (LP Relaxation)** $\text{LB}_{\text{LP}}$ tramite `scipy.optimize.linprog` (con vincoli sparsi `csc_matrix`) ed esegue la ricerca dell'ottimo ILP entro un time-limit prefissato.
-- **Output**: Genera il file [`results/csv/exact_bounds.csv`](file:///c:/Users/macca/Desktop/università/magistrale/MWVC-Optimization-HEMOL/results/csv/exact_bounds.csv), contenente per ogni istanza l'ottimo ILP, il rilassamento LP, lo stato di ottimalità ed il tempo di calcolo.
+- **Istanze SPI ($n \le 25$)**: Calcola la soluzione ottima globale esatta $\text{OPT}_{\text{ILP}}$ tramite **Programmazione Lineare Intera (ILP)** risolta con il solutore HiGHS (`scipy.optimize.milp`).
+- **Istanze MPI ed LPI ($n \ge 100$)**: Calcola il **Rilassamento Lineare continuo (LP Relaxation)** $\text{LB}_{\text{LP}}$ tramite `scipy.optimize.linprog` (con vincoli sparsi `csc_matrix`) ed esegue la ricerca dell'ottimo ILP entro un time-limit prefissato (per le istanze LPI solo con l'opzione `--include-lpi`).
+- **Output**: Genera il file [`results/csv/exact_bounds.csv`](results/csv/exact_bounds.csv), contenente per ogni istanza l'ottimo ILP, il rilassamento LP, lo stato di ottimalità ed il tempo di calcolo.
 
 Esecuzione:
 ```bash
@@ -68,6 +63,8 @@ python src/compute_exact_bounds.py
 ---
 
 ## 🚀 Guida all'Esecuzione
+
+> Per eseguire il benchmark e il calcolo dei bound servono le istanze nella cartella `wvcp-instances/`, che non è inclusa nel repository.
 
 ### 1. Esecuzione del Benchmark Principale MMAS
 ```bash
@@ -90,4 +87,4 @@ jupyter notebook doc/report.ipynb
 ## 📊 Risorse e Presentazione
 
 * **Presentazione PowerPoint Online:** [presentazione_mwvc.pptx](https://1drv.ms/p/c/410bdb10d49381ae/IQDVp5k09o03Ralw5Zt-uMjwASutuYBK_iU3V3djnMWqMdU?e=mbLhZ0)
-* **Relazione PDF Finale:** [`progetto/RelazioneHeuristic_ACO_MWVC_FINALE.pdf`](file:///c:/Users/macca/Desktop/università/magistrale/MWVC-Optimization-HEMOL/progetto/RelazioneHeuristic_ACO_MWVC_FINALE.pdf)
+* **Relazione (notebook con tabelle e grafici):** [`doc/report.ipynb`](doc/report.ipynb)
